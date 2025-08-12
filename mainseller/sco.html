@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshaya R - Coconut Shell Artist</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5d9e5b;
+            --secondary-color: #8e6c88;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .seller-header {
+            background: linear-gradient(135deg, #f9fff9 0%, #e6ffe6 100%);
+            padding: 3rem 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        
+        .seller-avatar {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .seller-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: white;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .product-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .badge-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: #4a8d48;
+            border-color: #4a8d48;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            border-radius: 5px;
+        }
+        
+        .list-group-item {
+            border-left: none;
+            border-right: none;
+            padding: 12px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .info-card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .info-card .card-body {
+            padding: 25px;
+        }
+        
+        .info-card h5 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .info-card h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        .info-card ul li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .info-card ul li i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .testimonial-date {
+            color: #888;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .seller-header {
+                padding: 2rem 0;
+                text-align: center;
+            }
+            
+            .seller-avatar {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Seller Header Section -->
+    <section class="seller-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <img src="img/akshiiiiiiiiii.jpg" alt="Akshaya R" class="seller-avatar">
+                </div>
+                <div class="col-md-6">
+                    <h1>Akshaya R</h1>
+                    <p class="text-muted mb-2"><i class="fas fa-map-marker-alt me-2"></i> Mayiladuthurai, Tamil Nadu</p>
+                    <div class="rating mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="text-dark ms-1">4.8 (96 reviews)</span>
+                    </div>
+                    <span class="badge badge-custom">Eco-Friendly Artist</span>
+                    <span class="badge badge-custom bg-secondary ms-2">Award Winner</span>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex flex-column">
+                        <div class="mb-3">
+                            <h5 class="mb-2">Response Rate</h5>
+                            <div class="progress mt-1">
+                                <div class="progress-bar bg-success" style="width: 90%">90%</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <h5 class="mb-2">Custom Orders</h5>
+                            <div class="progress mt-1">
+                                <div class="progress-bar bg-info" style="width: 85%">85%</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">Delivery Time</h5>
+                            <p class="mb-0"><i class="fas fa-clock me-1"></i> 3-5 business days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seller About Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3 class="section-title">About Akshaya R</h3>
+                    <p>Hello! I'm Akshaya R, a self-taught artist specializing in eco-friendly coconut shell crafts and various forms of painting. My journey began with a passion for creating sustainable art that promotes environmental awareness while preserving traditional craftsmanship.</p>
+                    <p>I transform discarded coconut shells into beautiful, functional art pieces including home decor, accessories, and customized products. My work has been featured in numerous exhibitions and media outlets across Tamil Nadu.</p>
+                    
+                    <h4 class="mt-5 mb-3">Why Choose My Artwork?</h4>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> 100% eco-friendly and sustainable materials</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Unique, handcrafted pieces with traditional techniques</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Custom designs for personal and corporate gifts</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Promotes plastic-free alternatives through art</li>
+                        <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Award-winning craftsmanship</li>
+                    </ul>
+                    
+                    <h4 class="mt-5 mb-3">Customer Testimonials</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">"Akshaya's coconut shell jewelry is absolutely stunning! The craftsmanship is impeccable and each piece tells a story. I've received so many compliments."</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="testimonial-author">Deepa S.</span>
+                                    <span class="testimonial-date">12 May 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="testimonial-card">
+                                <p class="testimonial-text">"The custom portrait painting exceeded all expectations. Akshaya captured every detail perfectly. Will definitely commission more artwork!"</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="testimonial-author">Karthik M.</span>
+                                    <span class="testimonial-date">28 June 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card info-card">
+                        <div class="card-body">
+                            <h5>Artist Information</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-phone me-2"></i> +91 97902 39254</li>
+                                <li class="mb-3"><i class="fas fa-envelope me-2"></i> akshiram56@gmail.com</li>
+                                <li class="mb-3"><i class="fas fa-map-marker-alt me-2"></i> Mayiladuthurai District, Tamil Nadu</li>
+                                <li class="mb-3"><i class="fas fa-birthday-cake me-2"></i> Born: 27-Mar-2003</li>
+                                <li class="mb-3"><i class="fas fa-graduation-cap me-2"></i> MA (70%) - DGGAC Mayiladuthurai</li>
+                                <li><i class="fas fa-truck me-2"></i> Ships across India</li>
+                            </ul>
+                            <button class="btn btn-primary w-100 mt-3"><i class="fas fa-paper-plane me-2"></i>Contact Artist</button>
+                            <button class="btn btn-outline-primary w-100 mt-2"><i class="fas fa-question-circle me-2"></i>Commission Artwork</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card info-card mt-4">
+                        <div class="card-body">
+                            <h5>Awards & Recognition</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-trophy me-2 text-warning"></i> 2nd Prize - District level Yuva Utsav (₹1500 prize)</li>
+                                <li class="mb-3"><i class="fas fa-award me-2 text-warning"></i> Award from Social Welfare and Women Rights Department</li>
+                                <li><i class="fas fa-award me-2 text-warning"></i> Award from Tamilnadu murooku Ezhuthalar Groups</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card info-card mt-4">
+                        <div class="card-body">
+                            <h5>Media Features</h5>
+                            <p>Featured in:</p>
+                            <div class="d-flex flex-wrap">
+                                <span class="badge bg-light text-dark me-2 mb-2">Sathyam News</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Malai Murasu</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">News 7</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Theekathir</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Dhinamalar</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Dhinakaran</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Dhinamani</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Makkal Anayam</span>
+                                <span class="badge bg-light text-dark me-2 mb-2">Kumudham</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seller Products Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h3 class="section-title">Akshaya's Artwork Collection</h3>
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c1.webp" class="product-img" alt="Coconut Shell Jewelry Set">
+                            <div class="bg-primary text-white position-absolute top-0 end-0 m-2 px-2 py-1 rounded small">BESTSELLER</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Coconut Shell Jewelry Set</h5>
+                            <p class="product-desc">Handcrafted necklace, earrings, and bracelet set made from coconut shell</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <small class="ms-1">(32)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹850</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c2.webp" class="product-img" alt="Coconut Shell Home Decor">
+                            <div class="bg-danger text-white position-absolute top-0 end-0 m-2 px-2 py-1 rounded small">POPULAR</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Coconut Shell Home Decor</h5>
+                            <p class="product-desc">Set of 3 decorative coconut shell pieces for home decoration</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <small class="ms-1">(28)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹1200</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c3 - Copy.webp" class="product-img" alt="Custom Portrait Painting">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Custom Portrait Painting</h5>
+                            <p class="product-desc">Hand-painted portrait from your photo (size: 12"x16")</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(24)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹2500</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c4 - Copy.webp" class="product-img" alt="Coconut Shell Keychains">
+                            <div class="bg-success text-white position-absolute top-0 end-0 m-2 px-2 py-1 rounded small">NEW</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Coconut Shell Keychains</h5>
+                            <p class="product-desc">Set of 5 unique keychains made from coconut shell</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(18)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹450</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c5 - Copy.webp" class="product-img" alt="Charcoal Portrait">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Charcoal Portrait</h5>
+                            <p class="product-desc">Detailed charcoal portrait drawing (size: 11"x14")</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(16)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹1800</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c8 - Copy.webp" class="product-img" alt="Wall Painting Art">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Wall Painting Art</h5>
+                            <p class="product-desc">Custom wall painting for homes/offices (size varies)</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <small class="ms-1">(14)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹3000+</span>
+                            </div>
+                            <a href="/../buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c6 - Copy.webp" class="product-img" alt="Awareness Painting">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Awareness Painting</h5>
+                            <p class="product-desc">Thematic paintings on social/environmental awareness</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(12)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹2000+</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="img/c7 - Copy.webp" class="product-img" alt="Custom Coconut Craft">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Custom Coconut Craft</h5>
+                            <p class="product-desc">Personalized coconut shell product of your choice</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(20)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="price">₹600+</span>
+                            </div>
+                            <a href="buy.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-primary">View All Products (15+)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exhibitions Section -->
+    <section class="py-5">
+        <div class="container">
+            <h3 class="section-title">Exhibitions & Projects</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5>Urban Art Exhibition</h5>
+                            <p class="text-muted">Tharangambadi, Mayiladuthurai District</p>
+                            <p>Showcased my art works and coconut shell crafts to a wide audience, receiving appreciation for the unique eco-friendly approach.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5>Art Show at Jai Sri Ram Engineering College</h5>
+                            <p class="text-muted">Avinasipalayam, Thirupur District</p>
+                            <p>Presented paintings and coconut shell crafts including accessories, key chains, bracelets, and home decor items to students and faculty.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="py-4 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Akshaya R - Eco Artist</h5>
+                    <p>Creating sustainable art from coconut shells and promoting plastic-free alternatives since 2020</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home.html" class="text-white">Home</a></li>
+                        <li><a href="#" class="text-white">Products</a></li>
+                        <li><a href="#" class="text-white">About</a></li>
+                        <li><a href="#" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Mayiladuthurai, Tamil Nadu</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 97902 39254</li>
+                        <li><i class="fas fa-envelope me-2"></i> akshiram56@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 Akshaya R. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple animation for cards when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const productCards = document.querySelectorAll('.product-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {threshold: 0.1});
+            
+            productCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

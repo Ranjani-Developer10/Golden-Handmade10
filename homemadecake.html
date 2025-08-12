@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homemade Cakes - GOLDEN HOMEMADE</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7b1fa2;
+            --secondary: #ff4081;
+            --accent: #ffab40;
+            --light: #f3e5f5;
+            --dark: #263238;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fafafa;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+            font-size: 1.8rem;
+        }
+
+        .category-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url("image/homemadeimg.jpg");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-img-container {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .seller-badge {
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .price {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .weight {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .rating {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        /* Compact layout adjustments */
+        @media (min-width: 768px) {
+            .col-md-6 {
+                flex: 0 0 auto;
+                width: 50%;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .col-lg-3 {
+                flex: 0 0 auto;
+                width: 25%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+    GOLDEN HOMEMADE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html#HOME">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="home.html#SHOP">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home.html#SELLER">Sellers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home.html#ABOUT">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home.html#CONTACT">Contact</a></li>
+                </ul>
+                <div>
+                    <a href="login.html" class="btn btn-outline-primary btn-sm me-2">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <section class="category-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-3">Homemade Cakes</h1>
+            <p class="lead mb-0">50+ varieties of traditional cakes from Tamil Nadu home chefs</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-3">
+                <!-- Product 1 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="product-card">
+        <div class="product-img-container">
+            <img src="image/fudgec.jpg" class="product-img" alt="Chocolate Fudge Cake">
+        </div>
+        <div class="card-body">
+            <a href="mainseller/s2.html" style="text-decoration: none;">
+                <span class="seller-badge">By Kalpana Ravikumar, Chennai</span>
+            </a>
+            <h5 class="product-title">Chocolate Fudge Cake</h5>
+            <p class="product-desc">Rich chocolate cake with fudge frosting</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <small class="ms-1">(48)</small>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="price">₹450</span>
+                <span class="weight">500g</span>
+            </div>
+             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+        </div>
+    </div>
+</div>
+
+                <!-- Product 2 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="product-card">
+        <div class="product-img-container">
+            <img src="image/red.jpg" class="product-img" alt="Red Velvet Cake">
+        </div>
+        <div class="card-body">
+            <a href="mainseller/s3.html" style="text-decoration: none;">
+                <span class="seller-badge">By PRIYA, Madurai</span>
+            </a>
+            <h5 class="product-title">Red Velvet Cake</h5>
+            <p class="product-desc">Classic red velvet with cream cheese frosting</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <small class="ms-1">(62)</small>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="price">₹550</span>
+                <span class="weight">500g</span>
+            </div>
+            <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+        </div>
+    </div>
+</div>
+
+                <!-- Product 3 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/cover.jpg" class="product-img" alt="Banana Walnut Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By GEETHA, Coimbatore</span>
+                            <h5 class="product-title">Banana Walnut Cake</h5>
+                            <p class="product-desc">Moist banana cake with crunchy walnuts</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(35)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹400</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/carrot.jpg" class="product-img" alt="Carrot Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By MALAR, Trichy</span>
+                            <h5 class="product-title">Carrot Cake</h5>
+                            <p class="product-desc">Healthy carrot cake with cream cheese frosting</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <small class="ms-1">(28)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹480</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/NewYorkCheeseCake1.webp" class="product-img" alt="New York Cheesecake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By ABINAYA, Chennai</span>
+                            <h5 class="product-title">New York Cheesecake</h5>
+                            <p class="product-desc">Classic creamy cheesecake with berry compote</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <small class="ms-1">(74)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹650</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/conutphoto.jpg" class="product-img" alt="Coconut Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By RANI, Salem</span>
+                            <h5 class="product-title">Coconut Cake</h5>
+                            <p class="product-desc">Fluffy coconut cake with coconut cream</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(41)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹420</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/lemon5.webp" class="product-img" alt="Lemon Drizzle Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By KAVITHA, Erode</span>
+                            <h5 class="product-title">Lemon Drizzle Cake</h5>
+                            <p class="product-desc">Tangy lemon cake with sweet glaze</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <small class="ms-1">(33)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹380</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/blackforest1.JPG" class="product-img" alt="Black Forest Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By DEEPIKA, Vellore</span>
+                            <h5 class="product-title">Black Forest Cake</h5>
+                            <p class="product-desc">Chocolate cake with cherries and cream</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <small class="ms-1">(57)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹520</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/coffee9.jpg" class="product-img" alt="Coffee Walnut Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By NANDINI, Tirupur</span>
+                            <h5 class="product-title">Coffee Walnut Cake</h5>
+                            <p class="product-desc">Rich coffee flavored cake with walnuts</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(29)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹460</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/pineapple.jpg" class="product-img" alt="Pineapple Upside Down Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By JAYANTHI, Thanjavur</span>
+                            <h5 class="product-title">Pineapple Cake</h5>
+                            <p class="product-desc">Classic pineapple upside down cake</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <small class="ms-1">(38)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹440</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/marble2.jpg" class="product-img" alt="Marble Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By SHOBANA, Karur</span>
+                            <h5 class="product-title">Marble Cake</h5>
+                            <p class="product-desc">Vanilla and chocolate swirled cake</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <small class="ms-1">(31)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹390</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image/plumcake2.JPG" class="product-img" alt="Christmas Plum Cake">
+                        </div>
+                        <div class="card-body">
+                            <span class="seller-badge">By REKHA, Nagercoil</span>
+                            <h5 class="product-title">Christmas Plum Cake</h5>
+                            <p class="product-desc">Rich fruit cake with rum flavor</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <small class="ms-1">(67)</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">₹580</span>
+                                <span class="weight">500g</span>
+                            </div>
+                             <a href="form.html" class="btn btn-primary btn-sm w-100 mt-2" style="text-decoration: none; color: white;">Buy now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation" class="my-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="mb-4">GOLDEN HOMEMADE</h3>
+                    <p>"Proudly Handmade | Ethically Sourced | Empowering Women"</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="home.html#HOME">Home</a>
+                        <a href="home.html#ABOUT">About Us</a>
+                        <a href="home.html#SHOP">Products</a>
+                        <a href="home.html#SELLER">Sellers</a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Categories</h5>
+                    <div class="footer-links">
+                        <a href="homemadecake.html">Cakes</a>
+                        <a href="#">Handicrafts</a>
+                        <a href="#">Natural Products</a>
+                        <a href="#">Textiles</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-4">Contact Us</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Chennai, Tamil Nadu</p>
+                    <p><i class="fas fa-phone me-2"></i> +91 9876543210</p>
+                    <p><i class="fas fa-envelope me-2"></i>goldenhomemade10@gmail.com</p>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4">
+            <div class="text-center">
+                <p>&copy; 2025 GOLDEN HOMEMADE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Pages</title>
+      <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+        .page-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #e83e8c;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .seller-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%; /* Ensures equal height for both cards */
+        }
+        .seller-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .seller-img-container {
+            height: 300px;
+            overflow: hidden;
+            padding: 0; /* Removed padding to make image full width */
+        }
+        .seller-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block; /* Removes extra space below image */
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .btn-primary {
+            background-color: #e83e8c;
+            border-color: #e83e8c;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #d62a7a;
+            border-color: #d62a7a;
+        }
+    </style>
+    <div class="page-container">
+        <h1>Our Premium Sellers</h1><hr>
+        
+        <div class="row">
+            <!-- Seller 1 -->
+             
+                <h1 style="color:black">HOMEMADE CAKE SELLER'S</h1>
+            <div class="col-md-6 mb-4 p-6">
+                <div class="card seller-card h-100">
+                    <div class="seller-img-container">
+                        <img src="img/kal.jpg" class="seller-img" alt="Kalpana Ravikumar">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Kalpana Ravikumar</h5>
+                        <p class="card-text">Premium Cake Seller from Chennai with 5+ years experience in homemade cakes and desserts</p>
+                        <a href="s2.html" class="btn btn-primary w-100 mt-auto">View Profile</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seller 2 -->
+            <div class="col-md-6 mb-4">
+                <div class="card seller-card h-100">
+                    <div class="seller-img-container">
+                        <img src="img/priya.webp" class="seller-img" alt="Priya Anand">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Priya Anand</h5>
+                        <p class="card-text">Premium Cake Seller from Madurai with 3 years experience in homemade cakes and desserts</p>
+                        <a href="s3.html" class="btn btn-primary w-100 mt-auto">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-container">
+        
+        <div class="row">
+            <hr/>
+            <!-- Seller 1 -->
+                  <h1 style="color:black">HANDMADE SELLER'S</h1>
+             
+
+
+            <div class="col-md-6 mb-4 p-6">
+                <div class="card seller-card h-100">
+                    <div class="seller-img-container">
+                        <img src="img/nuts.webp" class="seller-img" alt="Kalpana Ravikumar">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Gomathi</h5>
+                        <p class="card-text">Premium Hand-Craft Seller from Thirunelveli with 2 years experience</p>
+                        <a href="s.html" class="btn btn-primary w-100 mt-auto">View Profile</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seller 2 -->
+            <div class="col-md-6 mb-4">
+                <div class="card seller-card h-100">
+                    <div class="seller-img-container">
+                        <img src="img/akshiiiiiiiiii.jpg" class="seller-img" alt="Priya Anand">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">AKSHAYA</h5>
+                        <p class="card-text">Premium Hand-Craft Seller from Mayiladuthurai with 3 years experience</p>
+                        <a href="sco.html" class="btn btn-primary w-100 mt-auto">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
